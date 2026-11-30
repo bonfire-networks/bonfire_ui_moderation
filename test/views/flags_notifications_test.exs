@@ -26,6 +26,12 @@ defmodule Bonfire.UI.Moderation.Notifications.Flag.Test do
       conn(user: someone, account: some_account)
       |> visit("/notifications")
       |> assert_has_or_open_browser("[data-id=feed] article", text: poster.profile.name)
+      |> assert_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: flagger.profile.name
+      )
+      |> refute_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: poster.profile.name
+      )
     end
 
     test "flags on a post (which admin has permission to see) in admin's notifications" do
@@ -49,6 +55,12 @@ defmodule Bonfire.UI.Moderation.Notifications.Flag.Test do
       |> assert_has_or_open_browser("[data-id=feed] article", text: "epic html post")
       |> assert_has("[data-id=feed] article", text: flagger.profile.name)
       |> assert_has("[data-id=feed] article", text: "flagged")
+      |> assert_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: flagger.profile.name
+      )
+      |> refute_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: poster.profile.name
+      )
     end
 
     test "flags on a post (which admin has permission to see) in admin's notifications has subject of the object flagged preloaded" do
@@ -97,6 +109,12 @@ defmodule Bonfire.UI.Moderation.Notifications.Flag.Test do
       |> assert_has_or_open_browser("[data-id=feed] article", text: "epic html post")
       |> assert_has("[data-id=feed] article", text: flagger.profile.name)
       |> assert_has("[data-id=feed] article", text: "flagged")
+      |> assert_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: flagger.profile.name
+      )
+      |> refute_has("[data-role=notification_subject][data-verb=flag] [data-id=subject_name]",
+        text: bob.profile.name
+      )
     end
 
     test "flags on a post (which admin does not explicitly have permission to see) in the instance's flags list" do
