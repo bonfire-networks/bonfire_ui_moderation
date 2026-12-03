@@ -53,7 +53,7 @@ defmodule Bonfire.Social.Flags.LiveHandler do
        socket
        |> assign_flash(:info, l("Unflagged!"))
        #  |> assign(flagged: Map.get(assigns(socket), :flagged, []) ++ [{id, false}])
-       |> Bonfire.UI.Social.ActivityLive.remove()}
+       |> remove_activity()}
     end
   end
 
@@ -80,7 +80,16 @@ defmodule Bonfire.Social.Flags.LiveHandler do
        socket
        |> assign_flash(:info, l("Unpublished!"))
        #  |> assign(flagged: Map.get(assigns(socket), :flagged, []) ++ [{id, false}])
-       |> Bonfire.UI.Social.ActivityLive.remove()}
+       |> remove_activity()}
+    end
+  end
+
+  # the social UI extension is optional: without it the socket is left as is
+  defp remove_activity(socket) do
+    if activity_live = maybe_module(Bonfire.UI.Social.ActivityLive) do
+      activity_live.remove(socket)
+    else
+      socket
     end
   end
 
