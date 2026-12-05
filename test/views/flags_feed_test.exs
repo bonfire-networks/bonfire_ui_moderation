@@ -197,6 +197,25 @@ defmodule Bonfire.UI.Moderation.FlagsFeedTest do
     |> refute_has("article", text: content)
   end
 
+  # a custom instance role: a circle granted only `:mediate` on the instance permission list (`Bonfire.UI.Me.InstanceSettings`, `flags: [access: [edit: :mediate]]`)
+  test "A user whose role holds only :mediate sees the instance flags page", %{
+    account: account,
+    alice: alice,
+    bob: bob
+  } do
+    content = "flagged post for mediators"
+    attrs = %{post_content: %{html_body: content}}
+    assert {:ok, post} = Posts.publish(current_user: alice, post_attrs: attrs, boundary: "local")
+    {:ok, _flag} = Bonfire.Social.Flags.flag(bob, post.id)
+
+    mediator = Bonfire.Me.Fake.instance_role!(fake_user!(account), :mediate)
+
+    conn(user: mediator, account: account)
+    |> visit("/settings/instance/flags")
+    |> assert_path("/settings/instance/flags")
+    |> assert_has("article", text: content)
+  end
+
   test "Moderator action menus appear for admin on flagged items in instance flags", %{
     account: account,
     alice: alice,
@@ -261,10 +280,4 @@ defmodule Bonfire.UI.Moderation.FlagsFeedTest do
     |> assert_has("article", text: content)
     |> assert_has("[data-role=block_modal]", text: "Block or unblock #{alice.profile.name}")
   end
-
-  # can add once we implement custom roles
-  # NOTE: we do have `Bonfire.Boundaries.can?(context, :mediate, :instance)`
-  # test "If I have the right instance permission, as a user I want to see and act upon the flags feed in admin settings" do
-
-  # end
 end
