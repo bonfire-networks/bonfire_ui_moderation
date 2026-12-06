@@ -197,7 +197,7 @@ defmodule Bonfire.UI.Moderation.FlagsFeedTest do
     |> refute_has("article", text: content)
   end
 
-  # a custom instance role: a circle granted only `:mediate` on the instance permission list (`Bonfire.UI.Me.InstanceSettings`, `flags: [access: [edit: :mediate]]`)
+  # a custom instance role: a circle granted only `:mediate` on the instance permission list (`declare_instance_tab(:flags, access: [edit: :mediate])` on `Bonfire.UI.Moderation.FlagsLive`)
   test "A user whose role holds only :mediate sees the instance flags page", %{
     account: account,
     alice: alice,

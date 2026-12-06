@@ -8,6 +8,8 @@ defmodule Bonfire.UI.Moderation.FlagsLive do
       l("User interfaces for flagging content or users, and reviewing and acting on them.")
   )
 
+  Settings.declare_instance_tab(:flags, access: [edit: :mediate])
+
   #
   prop feed_count, :string, default: nil
   prop scope, :any, default: nil
