@@ -3,7 +3,7 @@
   <Dropdown
     id={deterministic_dom_id(__MODULE__, id(@activity_component_id || @activity), "mediate-menu", nil)}
     position="bottom-end"
-    trigger_class="btn btn-secondary btn-soft btn-sm"
+    trigger_class="btn btn-secondary btn-sm"
     label={l("Mediate")}
   >
     <:trigger>
