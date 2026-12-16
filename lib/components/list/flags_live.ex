@@ -1,6 +1,23 @@
 defmodule Bonfire.UI.Moderation.FlagsLive do
   use Bonfire.UI.Common.Web, :stateful_component
 
+  Bonfire.Common.Settings.declare_settings_category(:privacy_flags,
+    name: l("My flags"),
+    parent: :privacy_safety,
+    link: "/settings/user/flags",
+    scopes: [:user],
+    order: 2
+  )
+
+  Bonfire.Common.Settings.declare_settings_category(:privacy_instance_flags,
+    name: l("Flagged by users"),
+    parent: :privacy_safety,
+    link: "/settings/instance/flags",
+    scopes: [:instance],
+    order: 2,
+    access: [edit: :mediate]
+  )
+
   declare_extension(l("UI for moderation"),
     icon: "bxs:flag-alt",
     emoji: "🚩",
