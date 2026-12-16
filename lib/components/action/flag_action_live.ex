@@ -7,12 +7,15 @@ defmodule Bonfire.UI.Moderation.FlagActionLive do
     order: 1,
     name: l("Forward flags to remote instances by default"),
     description:
-      l("When flagging remote content, automatically check the 'Forward to remote instance' option."),
+      l(
+        "When flagging remote content, automatically check the 'Forward to remote instance' option."
+      ),
     scopes: [:user, :instance],
     if: {Bonfire.UI.Me.SafetyFederationLive, :relevant?},
     type: :boolean,
     default: false
   )
+
   alias Bonfire.Social.Flags
   alias Bonfire.Common.Settings
 
