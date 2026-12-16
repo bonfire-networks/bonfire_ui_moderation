@@ -9,6 +9,7 @@ defmodule Bonfire.UI.Moderation.FlagActionLive do
     description:
       l("When flagging remote content, automatically check the 'Forward to remote instance' option."),
     scopes: [:user, :instance],
+    if: {Bonfire.UI.Me.SafetyFederationLive, :relevant?},
     type: :boolean,
     default: false
   )
