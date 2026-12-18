@@ -203,6 +203,9 @@ defmodule Bonfire.UI.Moderation.FlagsFeedTest do
     alice: alice,
     bob: bob
   } do
+    # the setup already holds 4 profiles in the account, the default per-account cap of 4, and the mediator is a 5th
+    Process.put([:bonfire_me, Bonfire.Me.Users, :max_per_account], 5)
+
     content = "flagged post for mediators"
     attrs = %{post_content: %{html_body: content}}
     assert {:ok, post} = Posts.publish(current_user: alice, post_attrs: attrs, boundary: "local")
